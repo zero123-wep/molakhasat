@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الملخصات">
+<title>ملخصات المواد</title>
+<style>
+  :root{
+    --bg:#f7f5f0;
+    --bg2:#eef3ee;
+    --card:#fffdfa;
+    --ink:#23211d;
+    --muted:#6f6a62;
+    --line:#e7e2d9;
+    --accent:#1f6f5c;
+    --accent-dark:#17594a;
+    --accent-soft:#e6f1ec;
+    --shadow:0 1px 2px rgba(35,30,20,.05), 0 10px 30px -22px rgba(35,30,20,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(120% 80% at 100% 0%, var(--bg2) 0%, transparent 55%),
+      radial-gradient(90% 60% at 0% 100%, #f3eee4 0%, transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  header{margin-bottom:22px}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.02em;
+    color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:4px 12px;margin-bottom:12px;
+  }
+  h1{font-size:1.85rem;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{margin:0;color:var(--muted);font-size:.98rem}
+  .list{display:grid;gap:14px;margin-top:22px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    box-shadow:var(--shadow);
+    animation:rise .45s ease both;
+  }
+  .card:nth-child(2){animation-delay:.06s}
+  .card:nth-child(3){animation-delay:.12s}
+  .card:nth-child(4){animation-delay:.18s}
+  .card:nth-child(5){animation-delay:.24s}
+  .card:nth-child(6){animation-delay:.3s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none}}
+  .card h2{font-size:1.12rem;line-height:1.45;margin:0 0 6px;font-weight:700}
+  .note{margin:0 0 12px;color:var(--muted);font-size:.88rem}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:.8rem;color:#4a453d;
+    background:#f3efe7;border:1px solid #e9e3d8;
+    border-radius:999px;padding:3px 10px;
+  }
+  .chip.pages{background:var(--accent-soft);border-color:#d8e8e0;color:var(--accent-dark);font-weight:600}
+  .badge{
+    display:inline-block;margin:0 0 10px;padding:4px 11px;border-radius:999px;
+    font-size:.8rem;font-weight:700;
+    background:#fdf4e8;border:1px solid #f0dcbe;color:#8a5a1e;
+  }
+  .altrow{margin-top:10px}
+  .altlink{
+    display:inline-block;font-size:.85rem;color:var(--muted);
+    text-decoration:none;border-bottom:1px dashed #cfc7b8;padding-bottom:1px;
+  }
+  .altlink:hover{color:var(--accent-dark);border-bottom-color:#9dc3b5}
+  .actions{display:grid;grid-template-columns:1.15fr .85fr;gap:9px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:48px;padding:12px 10px;
+    text-decoration:none;border-radius:13px;font-weight:700;
+    font-size:.92rem;white-space:nowrap;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+  .btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn-ghost{background:#fff;color:var(--accent-dark);border:1px solid #cfdfd8;font-weight:600}
+  .btn-ghost:hover{background:var(--accent-soft);border-color:#b9d3c8}
+  .btn:active{transform:scale(.985)}
+  .btn svg{flex:none}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.82rem}
+  .empty{color:var(--muted);text-align:center;padding:30px 10px}
+  @media (min-width:680px){
+    .wrap{padding:44px 24px 64px}
+    h1{font-size:2.15rem}
+    .card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:22px;padding:20px 22px}
+    .card .info{min-width:0}
+    .card h2{margin-bottom:4px}
+    .meta{margin-bottom:0}
+    .actions{grid-template-columns:auto auto;justify-content:end}
+    .altrow{grid-column:1 / -1;margin-top:8px;text-align:right}
+    .btn-primary{min-width:186px}
+    .btn-ghost{min-width:124px}
+    .card .actions{align-self:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">الفصل الدراسي الأول</span>
+    <h1>ملخصات المواد</h1>
+    <p class="sub" id="sub">كل ملخصات المقررات في مكان واحد — نزّل أي ملف بضغطة.</p>
+  </header>
+
+  <main class="list" id="list"></main>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function fmtDate(iso){
+    if(!iso) return "";
+    var p = String(iso).split("-");
+    if(p.length !== 3) return iso;
+    var d = parseInt(p[2],10), m = parseInt(p[1],10) - 1, y = p[0];
+    if(isNaN(d) || isNaN(m) || !months[m]) return iso;
+    return d + " " + months[m] + " " + y;
+  }
+  var icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>';
+  var eye = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var data = (window.SUMMARIES || []).slice();
+  data.sort(function(a,b){ return String(b.updated||"").localeCompare(String(a.updated||"")); });
+
+  var list = document.getElementById("list");
+  if(!data.length){
+    list.innerHTML = '<p class="empty">مفيش ملخصات مضافة لسه.</p>';
+  }
+  data.forEach(function(s){
+    var card = document.createElement("article");
+    card.className = "card";
+    var pages = s.pages ? '<span class="chip pages">' + s.pages + ' صفحة</span>' : "";
+    var upd = s.updated ? '<span class="chip">آخر تحديث: ' + fmtDate(s.updated) + '</span>' : "";
+    card.innerHTML =
+      '<div class="info">' +
+        '<h2></h2>' +
+        (s.badge ? '<p class="badge"></p>' : '') +
+        (s.note ? '<p class="note"></p>' : '') +
+        '<div class="meta">' + pages + upd + '</div>' +
+      '</div>' +
+      '<div class="actions">' +
+        '<a class="btn btn-primary" download>' + icon + '<span>تحميل الملخص</span></a>' +
+        '<a class="btn btn-ghost" target="_blank" rel="noopener">' + eye + '<span>معاينة</span></a>' +
+      '</div>' +
+      (s.alt ? '<div class="altrow"><a class="altlink" download></a></div>' : '');
+    card.querySelector("h2").textContent = s.title || "بدون عنوان";
+    if(s.badge) card.querySelector(".badge").textContent = s.badge;
+    if(s.note) card.querySelector(".note").textContent = s.note;
+    if(s.alt){
+      var al = card.querySelector("a.altlink");
+      al.textContent = s.alt.label || "نسخة أخرى";
+      al.href = s.alt.file;
+      al.setAttribute("download", "");
+    }
+    var a = card.querySelector("a.btn-primary");
+    a.href = s.file;
+    a.setAttribute("download", "");
+    card.querySelector("a.btn-ghost").href = s.file;
+    list.appendChild(card);
+  });
+
+  var sub = document.getElementById("sub");
+  if(data.length){
+    sub.textContent = data.length + " ملخصات جاهزة للتحميل — نزّل أي ملف بضغطة.";
+  }
+  var last = data.length ? fmtDate(data[0].updated) : "";
+  document.getElementById("foot").textContent = last ? ("آخر تحديث: " + last) : "";
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
