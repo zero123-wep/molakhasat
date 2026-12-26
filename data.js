@@ -40,10 +40,10 @@ window.SUMMARIES = [
   },
   {
     title: "شبكات الحاسب في التعليم",
-    pages: 21,
+    pages: 19,
     updated: "2026-12-26",
     file: "files/shabakat-alhasib.pdf",
-    badge: "ملخص جديد — 21 صفحة",
+    badge: "ملخص جديد — 19 صفحة",
     note: "إعادة تلخيص من نسخة التدريبات — معدّل على شكل امتحان 2024/2025"
   }
 ];
