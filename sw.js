@@ -1,5 +1,5 @@
 /* ملخصات المواد — service worker */
-const CACHE = 'molakhasat-v9';
+const CACHE = 'molakhasat-v10';
 const PRECACHE = [
   './',
   './index.html',
